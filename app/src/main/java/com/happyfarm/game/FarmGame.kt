@@ -21,17 +21,28 @@ class FarmGame(context: Context) {
         AnimalPen("cow", "Коровы", 650, 300_000L, "Молоко", 3),
         AnimalPen("sheep", "Овцы", 1_400, 480_000L, "Шерсть", 5)
     )
-    var coins = 356; private set
-    var xp = 0; private set
-    var level = 1; private set
-    var wheat = 21; private set
-    var carrots = 0; private set
-    var corn = 0; private set
-    var eggs = 0; private set
-    var milk = 0; private set
-    var wool = 0; private set
-    var productionLevel = 1; private set
-    var plots = MutableList(6) { FarmPlot(unlocked = it < 3) }; private set
+    var coins = 356
+        private set
+    var xp = 0
+        private set
+    var level = 1
+        private set
+    var wheat = 21
+        private set
+    var carrots = 0
+        private set
+    var corn = 0
+        private set
+    var eggs = 0
+        private set
+    var milk = 0
+        private set
+    var wool = 0
+        private set
+    var productionLevel = 1
+        private set
+    var plots = MutableList(6) { FarmPlot(unlocked = it < 3) }
+        private set
     private val penLastCollected = mutableMapOf<String, Long>()
     private val penReady = mutableMapOf<String, Int>()
     private val ownedPens = mutableSetOf("chicken")
@@ -160,11 +171,10 @@ class FarmGame(context: Context) {
     fun advance(now: Long) {
         pens.filter { ownedPens.contains(it.id) }.forEach { pen ->
             val last = penLastCollected[pen.id] ?: now
-            val cycles = ((now - last).coerceAtLeast(0L) / pen.cycleMs).toInt().coerceAtMost(240)
-            if (cycles > 0) {
-                penReady[pen.id] = (penReady[pen.id] ?: 0) + cycles
-                penLastCollected[pen.id] = last + cycles * pen.cycleMs
-            }
+            val elapsed = (now - last).coerceAtLeast(0L).coerceAtMost(8L * 60L * 60L * 1000L)
+            val cycles = (elapsed / pen.cycleMs).toInt()
+            if (cycles > 0) penReady[pen.id] = (penReady[pen.id] ?: 0) + cycles
+            penLastCollected[pen.id] = now - (elapsed % pen.cycleMs)
         }
     }
 
