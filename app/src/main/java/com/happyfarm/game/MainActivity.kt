@@ -202,7 +202,7 @@ class MainActivity : Activity() {
     }
 
     private fun showAnimals() {
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        android.app.AlertDialog.Builder(this)
             .setTitle("Животные и производство")
             .setMessage("Куры производят яйца каждые 2 минуты.\nКоровы дают молоко каждые 5 минут.\nОвцы дают шерсть каждые 8 минут.\n\nГотово продукции: ${farm.animalReadyTotal()}")
             .setPositiveButton("Собрать") { _, _ -> toast(farm.collectAnimalProducts()); refresh() }
@@ -212,7 +212,7 @@ class MainActivity : Activity() {
 
     private fun showOrders() {
         val choices = arrayOf("Продать 10 пшеницы • 60 монет","Продать 5 моркови • 55 монет","Продать 5 кукурузы • 75 монет","Продать 3 яйца • 45 монет")
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        android.app.AlertDialog.Builder(this)
             .setTitle("Заказы покупателей")
             .setItems(choices) { _, which ->
                 val result = when(which) {
