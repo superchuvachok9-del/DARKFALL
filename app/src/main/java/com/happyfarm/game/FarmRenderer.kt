@@ -55,8 +55,7 @@ class FarmRenderer : GLSurfaceView.Renderer {
     override fun onSurfaceCreated(gl: GL10?, config: EGLConfig?) {
         GLES20.glClearColor(0.62f, 0.82f, 0.94f, 1f)
         GLES20.glEnable(GLES20.GL_DEPTH_TEST)
-        GLES20.glEnable(GLES20.GL_CULL_FACE)
-        GLES20.glCullFace(GLES20.GL_BACK)
+        GLES20.glDisable(GLES20.GL_CULL_FACE)
         val vs = compile(GLES20.GL_VERTEX_SHADER, vertexShader)
         val fs = compile(GLES20.GL_FRAGMENT_SHADER, fragmentShader)
         program = GLES20.glCreateProgram()
@@ -240,6 +239,7 @@ class FarmRenderer : GLSurfaceView.Renderer {
             1f,0f,0f,1f,0f,0f,1f,0f,0f,1f,0f,0f,1f,0f,0f,1f,0f,0f,
             0f,1f,0f,0f,1f,0f,0f,1f,0f,0f,1f,0f,0f,1f,0f,0f,1f,0f,
             0f,-1f,0f,0f,-1f,0f,0f,-1f,0f,0f,-1f,0f,0f,-1f,0f,0f,-1f,0f)
+        for (i in p.indices) p[i] *= 0.5f
         return mesh(p,n)
     }
     private fun makeSphere(rings:Int,sectors:Int):Mesh {
