@@ -168,6 +168,33 @@ class FarmGame(context: Context) {
         return "Получено продукции: $total"
     }
 
+    fun sell(resource: String, amount: Int, reward: Int): String {
+        if (amount <= 0 || reward <= 0) return "Некорректный заказ"
+        val available = when(resource) {
+            "wheat" -> wheat
+            "carrot" -> carrots
+            "corn" -> corn
+            "eggs" -> eggs
+            else -> 0
+        }
+        if (available < amount) return "Недостаточно ресурсов"
+        when(resource) {
+            "wheat" -> wheat -= amount
+            "carrot" -> carrots -= amount
+            "corn" -> corn -= amount
+            "eggs" -> eggs -= amount
+        }
+        coins += reward
+        xp += 8
+        while (xp >= xpToNextLevel()) {
+            xp -= xpToNextLevel()
+            level++
+            coins += level * 35
+        }
+        save()
+        return "Заказ выполнен! +$reward монет"
+    }
+
     fun advance(now: Long) {
         pens.filter { ownedPens.contains(it.id) }.forEach { pen ->
             val last = penLastCollected[pen.id] ?: now
