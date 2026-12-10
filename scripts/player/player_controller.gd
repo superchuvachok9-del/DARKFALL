@@ -46,9 +46,6 @@ func _physics_process(delta: float) -> void:
 		attack_time_left = attack_duration
 		visual.set("is_attacking", true)
 
-	if Input.is_action_just_pressed("attack") and attack_time_left <= 0.0:
-		attack_time_left = attack_duration
-
 	if Input.is_action_just_pressed("dodge") and dodge_time_left <= 0.0:
 		dodge_time_left = 0.16
 		velocity.x = facing * dodge_speed
