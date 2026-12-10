@@ -183,7 +183,7 @@ class MainActivity : Activity() {
             val status = if (farm.isPenOwned(pen.id)) "УЖЕ ЕСТЬ" else "${pen.price} монет • уровень ${pen.unlockLevel}"
             "${pen.title}: $status"
         }.joinToString("\n")
-        androidx.appcompat.app.AlertDialog.Builder(this)
+        android.app.AlertDialog.Builder(this)
             .setTitle("Магазин фермы")
             .setItems(arrayOf("Открыть новый участок","Купить курятник","Купить коровник","Купить овчарню","Улучшить производство")) { _, which ->
                 val result = when(which) {
